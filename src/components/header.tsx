@@ -3,6 +3,16 @@ import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { LoginModal } from './LoginModal';
 import { DashboardAccessModal } from './DashboardAccessModal';
+import { UrgentNeedsCategoryPanel } from './UrgentNeedsCategoryPanel';
+
+const URGENT_NEED_CATEGORIES = [
+  'Teaching & Tutoring',
+  'Mentorship Programs',
+  'Arts & Music Education',
+  'Sports & Physical Activities',
+  'Technology & Digital Skills',
+  'Language Learning Support',
+];
 
 interface HeaderProps {
   onAdminClick?: () => void;
@@ -24,6 +34,7 @@ export const Header = ({ onAdminClick, onJoinVolunteerClick, onDashboardClick, o
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [dashboardGateOpen, setDashboardGateOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const handleLogout = async () => {
     await signOut();
@@ -88,24 +99,18 @@ export const Header = ({ onAdminClick, onJoinVolunteerClick, onDashboardClick, o
               </button>
               {urgentNeedsOpen && (
                 <div className="absolute top-full mt-1 left-0 bg-white rounded-lg shadow-xl border border-red-200 py-2 min-w-[250px] z-[100]">
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
-                    Teaching & Tutoring
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
-                    Mentorship Programs
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
-                    Arts & Music Education
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
-                    Sports & Physical Activities
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
-                    Technology & Digital Skills
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
-                    Language Learning Support
-                  </button>
+                  {URGENT_NEED_CATEGORIES.map((category) => (
+                    <button
+                      key={category}
+                      onClick={() => {
+                        setUrgentNeedsOpen(false);
+                        setSelectedCategory(category);
+                      }}
+                      className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors"
+                    >
+                      {category}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -322,24 +327,19 @@ export const Header = ({ onAdminClick, onJoinVolunteerClick, onDashboardClick, o
               </button>
               {urgentNeedsOpen && (
                 <div className="mt-2 ml-4 space-y-1">
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
-                    Teaching & Tutoring
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
-                    Mentorship Programs
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
-                    Arts & Music Education
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
-                    Sports & Physical Activities
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
-                    Technology & Digital Skills
-                  </button>
-                  <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors">
-                    Language Learning Support
-                  </button>
+                  {URGENT_NEED_CATEGORIES.map((category) => (
+                    <button
+                      key={category}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setUrgentNeedsOpen(false);
+                        setSelectedCategory(category);
+                      }}
+                      className="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors"
+                    >
+                      {category}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -526,6 +526,7 @@ export const Header = ({ onAdminClick, onJoinVolunteerClick, onDashboardClick, o
       )}
 
       <LoginModal isOpen={showLoginModal} onClose={() => setShowLoginModal(false)} />
+      <UrgentNeedsCategoryPanel category={selectedCategory} onClose={() => setSelectedCategory(null)} />
       <DashboardAccessModal
         isOpen={dashboardGateOpen}
         onClose={() => setDashboardGateOpen(false)}

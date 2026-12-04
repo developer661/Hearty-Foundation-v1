@@ -14,7 +14,7 @@ export function SuccessMessage() {
         <div className="space-y-4">
           <h2 className="text-4xl font-bold" style={{ color: '#C53542', fontFamily: 'DM Sans', fontWeight: 700 }}>Registration Successful!</h2>
           <p className="text-lg leading-relaxed" style={{ color: '#091B27', fontFamily: 'DM Sans', fontWeight: 300 }}>
-            Thank you for your interest in volunteering with us. Your application has been received successfully.
+            We’re excited to have you join our mission to support children in need!
           </p>
         </div>
 
@@ -25,7 +25,7 @@ export function SuccessMessage() {
           </div>
           <p className="text-sm leading-relaxed" style={{ color: '#091B27', fontFamily: 'DM Sans' }}>
             Our team will review your application and contact you within 3-5 business days to discuss the next steps
-            in the volunteer onboarding process. We're excited to have you join our mission to support children's education!
+            in the volunteer onboarding process to support children's in need!
           </p>
         </div>
 
