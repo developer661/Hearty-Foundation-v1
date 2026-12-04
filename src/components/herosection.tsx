@@ -25,10 +25,11 @@ export const HeroSection = ({ onStoriesClick }: HeroSectionProps) => {
           <div className="max-w-7xl mx-auto w-full">
             <div className="animate-fade-in mb-8 pr-36 md:pr-0">
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-2xl leading-tight">
-                Inspire. Teach. <span className="text-red-300">Transform.</span>
+                Equal opportunities for every child.
               </h2>
               <p className="text-base md:text-lg text-white font-medium drop-shadow-lg">
-                Platform to connect Charity NGO Institutions with volunteers and partners to support children
+                A platform connecting volunteers, nonprofits and businesses to open new doors to education and
+                personal development for children and young people in need.
               </p>
             </div>
           </div>

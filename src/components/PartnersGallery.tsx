@@ -120,18 +120,18 @@ export const PartnersGallery = () => {
             ))}
           </div>
 
-          <div className="flex items-center justify-center gap-8 text-gray-900">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-gray-900">
             <div className="text-center">
-              <div className="text-xl font-bold text-red-600">500+</div>
-              <div className="text-sm font-semibold">Volunteers</div>
+              <div className="text-xl font-bold text-red-600">+8000</div>
+              <div className="text-sm font-semibold">children and adults receiving support</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-bold text-red-700">1,200+</div>
-              <div className="text-sm font-semibold">Children</div>
+              <div className="text-xl font-bold text-red-700">+24 000</div>
+              <div className="text-sm font-semibold">hours of educational support since 2018</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-bold text-red-600">150+</div>
-              <div className="text-sm font-semibold">Events</div>
+              <div className="text-xl font-bold text-red-600">+1500</div>
+              <div className="text-sm font-semibold">volunteers from partner companies</div>
             </div>
           </div>
         </div>
