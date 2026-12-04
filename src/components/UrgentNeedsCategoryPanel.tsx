@@ -90,7 +90,8 @@ export const UrgentNeedsCategoryPanel = ({ category, onClose }: UrgentNeedsCateg
         role="dialog"
         aria-modal="true"
         aria-labelledby="urgent-needs-category-title"
-        className="relative w-full max-w-5xl bg-gray-50 rounded-2xl shadow-2xl my-8 sm:my-12"
+        className="relative w-full max-w-6xl bg-gray-50 rounded-2xl shadow-2xl my-8 sm:my-12"
+        style={{ minHeight: '70vh' }}
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -101,7 +102,7 @@ export const UrgentNeedsCategoryPanel = ({ category, onClose }: UrgentNeedsCateg
           <X className="w-5 h-5" />
         </button>
 
-        <div className="px-6 sm:px-10 pt-12 sm:pt-14 pb-10">
+        <div className="px-6 sm:px-10 lg:px-14 pt-12 sm:pt-14 pb-10">
           <p className="text-sm font-bold uppercase tracking-widest text-red-600 mb-3">Urgent Needs</p>
           <h2 id="urgent-needs-category-title" className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-4">
             {category}
