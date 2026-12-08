@@ -156,23 +156,23 @@ export const VolunteerOpportunities = ({ onBack, onRegister, onContact }: Volunt
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-12 text-center max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-            Make a Difference Today
+            Your Time. Their Opportunities
           </h2>
           <p className="text-base text-gray-600 mb-8">
-            Join hundreds of volunteers who are transforming lives through education, sports, and community support. Your time and skills can create lasting impact.
+            Share your knowledge, skills and passions to help children and young people in need learn, grow and shape their own futures. Find volunteering opportunities that match your interests, skills and availability.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={onRegister}
               className="px-8 py-4 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
-              Register as Volunteer
+              Find volunteering opportunities
             </button>
             <button
               onClick={onContact}
               className="px-8 py-4 bg-white text-red-600 border-2 border-red-600 rounded-lg hover:bg-red-50 transition-colors font-bold text-lg"
             >
-              Request More Info
+              Join our community
             </button>
           </div>
         </div>
@@ -231,10 +231,10 @@ export const VolunteerOpportunities = ({ onBack, onRegister, onContact }: Volunt
             <div>
               <h3 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
                 <TrendingUp className="w-8 h-8 text-red-600" />
-                Urgent Opportunities
+                Your next opportunity to make a difference.
               </h3>
               <p className="text-gray-600 mt-2">
-                Most urgent needs — your help is needed now!
+                Explore real needs published by nonprofits and institutions supporting children and young people. Find an opportunity that matches your skills, interests and availability.
                 {hasMatchingProfile && <span className="text-blue-600 ml-1">(sorted by match)</span>}
               </p>
             </div>
